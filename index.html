@@ -20,7 +20,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
   <div class="container">
     <a class="navbar-brand fw-bold" href="#">Subhash Roy</a>
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <button aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navMenu">
@@ -86,18 +86,18 @@
     <!-- SKILL BUTTONS START -->
     <div class="skill-buttons">
 
-<button class="skill-btn">HTML5</button>
-<button class="skill-btn">CSS3</button>
-<button class="skill-btn">Bootstrap</button>
-<button class="skill-btn">JavaScript</button>
-<button class="skill-btn">React.js</button>
-<button class="skill-btn">Node.js</button>
-<button class="skill-btn">Express.js</button>
-<button class="skill-btn">MongoDB</button>
-<button class="skill-btn">Python</button>
-<button class="skill-btn">REST APIs</button>
-<button class="skill-btn">Git & GitHub</button>
-<button class="skill-btn">Responsive Design</button>
+<span class="skill-btn">HTML5</span>
+<span class="skill-btn">CSS3</span>
+<span class="skill-btn">Bootstrap</span>
+<span class="skill-btn">JavaScript</span>
+<span class="skill-btn">React.js</span>
+<span class="skill-btn">Node.js</span>
+<span class="skill-btn">Express.js</span>
+<span class="skill-btn">MongoDB</span>
+<span class="skill-btn">Python</span>
+<span class="skill-btn">REST APIs</span>
+<span class="skill-btn">Git & GitHub</span>
+<span class="skill-btn">Responsive Design</span>
 
     </div>
     <!-- SKILL BUTTONS END -->
@@ -111,31 +111,21 @@
   <div class="container">
     <h2 class="section-title">Projects</h2>
 
-    <div class="row g-4">
-
-      <!-- Project 1 -->
-      <div class="project-box">
-        <h5>Kisaan Connect Pvt. Ltd.</h5>
-        <p>A responsive agriculture-based landing page connecting farmers directly with consumers.</p>
-        <p class="tech">HTML • CSS • JAVASCRIPT • PYTHON</p>
-
-        <!-- GitHub Link -->
-        <a href="https://github.com/subhashroy378-sys/Kisaan-Connect-Pvt.-Ltd." 
-           target="_blank">
-           GitHub →
-        </a>
-
-        &nbsp;&nbsp;
-
-        <!-- Live Demo Link -->
-        <a href="https://kisaan-connect-api.onrender.com/" 
-           target="_blank" 
-           class="text-success">
-           Live Demo →
-        </a>
-
+    <article class="project-box">
+      <div>
+        <h3>Kisaan Connect Pvt. Ltd.</h3>
+        <p>I built a full-stack grocery marketplace where shoppers can browse produce by farm, save favourites and place orders. The admin dashboard handles farmer approvals, stock, orders and customer enquiries.</p>
+        <p class="tech">React · Vite · Node.js · Express · MongoDB Atlas</p>
+        <p>Hosted on Render with Firebase sign-in, Resend email alerts and Razorpay checkout in test mode.</p>
+        <div class="project-links">
+          <a href="https://kisaan-connect-api.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+          <a href="https://github.com/subhashroy378-sys/Kisaan-Connect-Pvt.-Ltd." target="_blank" rel="noopener" class="btn btn-outline-primary">GitHub</a>
+        </div>
       </div>
-    </div>
+      <a href="https://kisaan-connect-api.onrender.com/#products" target="_blank" rel="noopener">
+        <img src="assets/kisaan.jpg" width="936" height="315" loading="lazy" alt="Explore the Kisaan Connect grocery categories">
+      </a>
+    </article>
   </div>
 </section>
   
@@ -143,7 +133,7 @@
 <section id="contact" class="section bg-dark text-light">
   <div class="container text-center">
     <h2 class="section-title text-light">Contact</h2>
-    <p>Email: <strong>subhashroy378@gmail.com</strong></p>
+    <p>Email: <a class="text-info" href="mailto:subhashroy378@gmail.com">subhashroy378@gmail.com</a></p>
     <p>
       GitHub:
       <a href="https://github.com/subhashroy378-sys" target="_blank" class="text-info">
@@ -161,6 +151,14 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+<script>
+  const menu = document.getElementById("navMenu");
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a") && menu.classList.contains("show")) {
+      bootstrap.Collapse.getOrCreateInstance(menu, {toggle: false}).hide();
+    }
+  });
+</script>
 </body>
 </html>
 
