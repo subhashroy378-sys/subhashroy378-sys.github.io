@@ -33,7 +33,11 @@ body {
 /* PROJECTS */
 .project-box {
   background: var(--bs-body-bg);
-  padding: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: clamp(18px, 3vw, 40px);
   border-radius: 16px;
   box-shadow: 0 12px 30px rgba(0,0,0,0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -85,13 +89,6 @@ body {
 
 html { scroll-padding-top: 60px; }
 .profile-modern { max-width: 100%; }
-.project-box {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  align-items: center;
-  padding: clamp(18px, 3vw, 40px);
-}
 .project-box img { width: 100%; height: auto; }
 .project-links { display: flex; flex-wrap: wrap; gap: 12px; }
 .project-links a { padding: 10px 16px; }
