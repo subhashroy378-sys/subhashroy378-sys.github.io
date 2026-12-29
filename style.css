@@ -1,6 +1,6 @@
 body {
   font-family: 'Poppins', sans-serif;
-  padding-top: 70px;
+  padding-top: 60px;
   background-color: var(--bs-body-bg);
 }
 
@@ -83,7 +83,7 @@ body {
   color: #0d6efd !important;
 }
 
-html { scroll-padding-top: 72px; }
+html { scroll-padding-top: 60px; }
 .profile-modern { max-width: 100%; }
 .project-box {
   display: grid;
@@ -147,4 +147,28 @@ summary {font-weight:600;padding:6px 0}
 @media(prefers-reduced-motion:no-preference) {
   .hero-modern .row {animation:enter .55s ease-out}
   @keyframes enter {from {opacity:0;transform:translateY(10px)}}
+}
+.navbar {padding-block:8px}
+#theme,.navbar-toggler,.navbar .nav-link,summary,#compose button {min-height:44px}
+summary {padding-block:10px}
+.navbar .nav-link {line-height:28px}
+#contact a {display:inline-block; max-width:100%; padding-block:10px}
+#contact p {margin-bottom:0}
+@media(max-width:991px) {
+  .navbar-collapse {max-height:calc(100dvh - 60px - env(safe-area-inset-bottom))}
+  .navbar .nav-link {margin:0;padding:8px 12px}
+  .navbar-brand {font-size:clamp(16px,5vw,20px)}
+}
+@media(max-width:359px) {
+  #theme {margin-right:4px;font-size:12px;padding-inline:6px}
+  .project-links .btn {padding-inline:10px}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .hero-modern,.section {padding-block:24px}
+  .hero-modern .row {flex-wrap:nowrap;text-align:left}
+  .hero-modern .row>div:first-child {width:68%}
+  .hero-modern .row>div:last-child {width:32%}
+  .profile-modern {margin-top:0}
+  .intro {font-size:14px;line-height:1.5}
+  .hero-modern .project-links {justify-content:start}
 }

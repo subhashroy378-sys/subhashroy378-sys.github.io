@@ -185,6 +185,9 @@
       '&body=' + encodeURIComponent(fields.get('message'));
   };
   const menu = document.getElementById("navMenu");
+  matchMedia("(min-width: 992px)").addEventListener("change", () => {
+    bootstrap.Collapse.getInstance(menu)?.hide();
+  });
   menu.addEventListener("click", event => {
     if (event.target.closest("a") && menu.classList.contains("show")) {
       bootstrap.Collapse.getOrCreateInstance(menu, {toggle: false}).hide();
